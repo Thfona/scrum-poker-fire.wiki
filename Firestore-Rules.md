@@ -10,10 +10,6 @@ service cloud.firestore {
     	allow read, write: if isOwner(userId);
     }
     
-    match /domain/{document=**} {
-    	allow read: if true;
-    }
-    
     match /games/{document=**} {
     	allow read: if isAuthenticated();
     }
